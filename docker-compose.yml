@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  wechat-webhook:
+    image: dannicool/docker-wechatbot-webhook
+    container_name: wechat-webhook
+    ports:
+      - "3001:3001"
+    environment:
+      - RECVD_MSG_API=http://host.docker.internal:8080/webhook
+      - LOGIN_API_TOKEN=${WEBHOOK_TOKEN}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
